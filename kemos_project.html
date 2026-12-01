@@ -13,6 +13,46 @@
     If it can analyze patterns through a data's characteristics, our model can lay the foundation for bridging the gap for users to cook various cuisines. In addition to that, food serves as a marker of cultural history, traditions, etc, so a more sosphicated cultural understanding implemeneted into predictive models could improve the realm of recipe recommendation systems as users rely on this daily. <br>
     The original dataset contained 83782 rows, of which 4708 rows are relevant to my research question. I obtained this figure by analyzing "tags" column in food.com dataset, and conditionally filter each row that contain either a "mexican" or "italian" tag in their "tags" list. 
   </p>
+  <hr>
+
+  <h2>Data Cleaning and Exploratory Data Analysis</h2>
+
+  <h4>Univariate Analysis</h4>
+    <h5>Plot 1</h5>
+    <iframe
+    src="assets/ingredients.html"
+    width="800"
+    height="600"
+    frameborder="0"
+></iframe>
+  <p></p>
+
+  <h4>Bivariate Analysis</h4>
+    <h5>Plot 1</h5>
+    <iframe
+    src="assets/cuisine_ingredients.html"
+    width="800"
+    height="600"
+    frameborder="0"
+></iframe>
+<hr>
+  <h2>Assessment of Missingness</h2>
+  <p>I believe that the Average_Rating column is not missing at random because food.com doesn't mandate users to submit a food rating for a recipe. Thus, users who did not like the recipe may be less likely to submit a recipe's rating, which makes missingness of rating depend on rating itself. Additional info in regards to users' satisfication with recipes and reasons for a missing rating can explain the missing mechanism, potentially making it MAR.</p>
+<hr>
+  <h2>Hypothesis Testing</h2>
+  <h4>Plot 1</h4>
+    <iframe
+    src="assets/hypothesis_ni.html"
+    width="800"
+    height="600"
+    frameborder="0"
+></iframe>
+  <p></p>
+
+  <hr>
+  <h2>Framing a Prediction Problem</h2>
+  <p>Predict if a Cuisine is either Mexican, Italian.
+# I'm going to use binary classification, in which my response variable, y, will be the cuisine label, which was derived by extracting if "mexican" or "italian" (mutually-exclusive) was inside "tags" column (datatype: lists) using "ingredients" and "n_steps" as our input variables. I chose ingredients and "n_steps" I can generalize an algorithm for what recipes belong to what cuisine based on given keywords (e.g. noodles for italian, tortilla chips for mexican) while determining if it's simple or sophisicated recipe to examine extremities for each cuisine. Furthermore, my baseline model will use an accuracy metric, as our dataset sample set is proportionally even for "Mexican" or "Italian" cuisine so both classifications have equal weight, so can be appropriate rather than precision metric, as that focuses on correctness of true positive class, rather than classification performance overall. Lastly, ingredients and number of steps is known ahead of time at time of prediction, so cuisine column is excluded from our parameter vectors to prevent data leakage when training the model (i.e. observes the actual output).</p>
     <script src="index.js"></script>
   </body>
 </html>
