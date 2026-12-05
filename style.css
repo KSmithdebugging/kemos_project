@@ -1,0 +1,35 @@
+ .eda-graphs,
+      .final-model-tables {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+      .eda-graph,
+      .final-model-table {
+        flex: 1 1 420px;
+        min-width: 0;
+      }
+      .eda-graph iframe {
+        display: block;
+        width: 100%;
+        max-width: 800px;
+        height: 600px;
+        border: 0;
+      }
+      .final-model-table table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      .final-model-table th,
+      .final-model-table td {
+        border: 1px solid #bbb;
+        padding: 0.5rem;
+        text-align: left;
+      }
+      @media (max-width: 700px) {
+        .eda-graph,
+        .final-model-table {
+          flex-basis: 100%;
+        }
+      }
